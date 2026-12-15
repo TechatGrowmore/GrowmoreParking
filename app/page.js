@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { FiCheckCircle, FiUsers, FiTrendingUp, FiShield, FiClock, FiAward, FiArrowRight, FiStar } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
-import AnimatedBackground from '@/components/AnimatedBackground'
+import ScrollStory from '@/components/ScrollStory'
 import LocalBusinessSchema from '@/components/LocalBusinessSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ClientsSlider from '@/components/ClientsSlider'
@@ -21,65 +21,7 @@ export default function Home() {
     <>
       <LocalBusinessSchema />
       <FAQSchema />
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary-50 via-white to-primary-50 overflow-hidden">
-        <AnimatedBackground />
-        <div className="container-custom section-padding relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 fade-in-up">
-              <div className="inline-block">
-                <span className="bg-primary-100 text-primary-700 px-4 py-2 rounded-full text-sm font-semibold">
-                  #1 Valet Parking Service Provider
-                </span>
-              </div>
-              <h1 className="heading-1">
-                Professional
-                <span className="text-primary-600"> Valet Parking Services</span>
-              </h1>
-              <p className="text-xl text-gray-600 leading-relaxed">
-                Expert valet parking services with trained attendants.
-                Serving corporates, malls, events, hotels & residential complexes 24/7.
-              </p>
-              <div className="flex flex-wrap gap-4 pt-4">
-                <Link href="/contact" className="btn-primary">
-                  Get Started <FiArrowRight className="inline ml-2" />
-                </Link>
-                <Link href="/services" className="btn-secondary">
-                  Our Solutions
-                </Link>
-              </div>
-              <div className="flex flex-wrap gap-8 pt-8">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">10+</div>
-                  <div className="text-sm text-gray-600">Happy Clients</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">20+</div>
-                  <div className="text-sm text-gray-600">Parking Sites</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-primary-600">24/7</div>
-                  <div className="text-sm text-gray-600">Support</div>
-                </div>
-              </div>
-            </div>
-            <div className="relative h-[500px] lg:h-[580px]">
-              <div className="absolute inset-0 bg-primary-200 rounded-3xl transform rotate-3"></div>
-              <div className="absolute inset-0 bg-primary-600 rounded-3xl transform -rotate-3 opacity-10"></div>
-              <div className="relative h-full bg-white rounded-3xl shadow-2xl overflow-hidden flex items-center justify-center p-6">
-                <Image 
-                  src="/Valet/image.webp" 
-                  alt="Smart Parking Lot with Valet Services" 
-                  width={520}
-                  height={520}
-                  className="object-contain w-full h-full drop-shadow-xl"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScrollStory />
 
       {/* Features Section */}
       <section className="section-padding bg-white">

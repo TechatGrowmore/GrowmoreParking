@@ -75,7 +75,7 @@ export default function RootLayout({ children }) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
-    <html lang="en">
+    <html lang="en" className="bg-white">
       <head>
         {/* Google Analytics */}
         {gaId && (
