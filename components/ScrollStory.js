@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const TEAM_PHOTO = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-12-02%20at%2013.05.26-d8WJL5UF2ArcHJFEVOs03LTL0hZsGJ.jpeg'
+const SCENE_FRAMES = Array.from({ length: 6 }, (_, index) => `/scene/frame-${String(index + 1).padStart(2, '0')}.webp`)
 
 const STORY_BEATS = [
   { title: 'Arrive in style.', detail: 'A considered welcome, from the very first moment.' },
@@ -19,23 +19,36 @@ export default function ScrollStory() {
   const sectionRef = useRef(null)
   const stageRef = useRef(null)
   const imageRef = useRef(null)
+  const nextImageRef = useRef(null)
   const progressRef = useRef(null)
-  const [posterSrc, setPosterSrc] = useState(TEAM_PHOTO)
   const [activeBeat, setActiveBeat] = useState(0)
 
   useEffect(() => {
     const section = sectionRef.current
     const stage = stageRef.current
     const image = imageRef.current
-    if (!section || !stage || !image) return undefined
+    const nextImage = nextImageRef.current
+    if (!section || !stage || !image || !nextImage) return undefined
 
     let animationContext
+    let displayedFrameIndex = 0
+
+    SCENE_FRAMES.slice(2).forEach((src) => {
+      const preloadedFrame = new window.Image()
+      preloadedFrame.decoding = 'async'
+      preloadedFrame.src = src
+    })
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const setupMotion = () => {
       animationContext?.revert()
       if (motionQuery.matches) {
         section.classList.add('scroll-story--reduced')
+        displayedFrameIndex = -1
+        image.src = SCENE_FRAMES[0]
+        nextImage.src = SCENE_FRAMES[1]
+        image.style.opacity = '1'
+        nextImage.style.opacity = '0'
         setActiveBeat(0)
         return
       }
@@ -51,13 +64,25 @@ export default function ScrollStory() {
             scrub: 0.5,
             onUpdate: (self) => {
               const index = Math.min(STORY_BEATS.length - 1, Math.floor(self.progress * STORY_BEATS.length))
+              const framePosition = self.progress * (SCENE_FRAMES.length - 1)
+              const frameIndex = Math.min(SCENE_FRAMES.length - 2, Math.floor(framePosition))
+              const blend = framePosition - frameIndex
+
+              if (frameIndex !== displayedFrameIndex) {
+                image.src = SCENE_FRAMES[frameIndex]
+                nextImage.src = SCENE_FRAMES[frameIndex + 1]
+                displayedFrameIndex = frameIndex
+              }
+
+              image.style.opacity = String(1 - blend)
+              nextImage.style.opacity = String(blend)
               setActiveBeat((current) => (current === index ? current : index))
               if (progressRef.current) progressRef.current.style.transform = `scaleY(${self.progress})`
             },
           },
         })
 
-        timeline.fromTo(image, { scale: 1.04, xPercent: 0 }, { scale: 1.2, xPercent: -1.5, ease: 'none', duration: STORY_BEATS.length }, 0)
+        timeline.fromTo([image, nextImage], { scale: 1.04, xPercent: 0 }, { scale: 1.12, xPercent: -1, ease: 'none', duration: STORY_BEATS.length }, 0)
       }, section)
     }
 
@@ -76,12 +101,25 @@ export default function ScrollStory() {
         <img
           ref={imageRef}
           className="scroll-story__image"
-          src={posterSrc}
-          alt="Grow More Parking valet team in formal black suits and white gloves"
-          onError={() => {
-            if (posterSrc !== '/Valet/5.webp') setPosterSrc('/Valet/5.webp')
+          src={SCENE_FRAMES[0]}
+          alt=""
+          aria-hidden="true"
+          onError={(event) => {
+            event.currentTarget.src = '/Valet/5.webp'
           }}
           fetchPriority="high"
+          decoding="async"
+        />
+        <img
+          ref={nextImageRef}
+          className="scroll-story__image"
+          src={SCENE_FRAMES[1]}
+          alt=""
+          aria-hidden="true"
+          style={{ opacity: 0 }}
+          onError={(event) => {
+            event.currentTarget.src = '/Valet/5.webp'
+          }}
           decoding="async"
         />
         <div className="scroll-story__shade" aria-hidden="true" />
