@@ -96,7 +96,11 @@ export default function ScrollStory() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="scroll-story" aria-label="The Grow More Parking valet experience">
+    <section
+      ref={sectionRef}
+      className={`scroll-story${activeBeat === STORY_BEATS.length - 1 ? ' scroll-story--final' : ''}`}
+      aria-label="The Grow More Parking valet experience"
+    >
       <div ref={stageRef} className="scroll-story__stage">
         <img
           ref={imageRef}

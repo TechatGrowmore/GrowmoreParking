@@ -347,6 +347,12 @@ body {
   .scroll-story--reduced .scroll-story__topline-note { display: none; }
 }
 
+@media (min-width: 768px) and (max-height: 700px) {
+  .scroll-story__beat:last-child h2 { font-size: clamp(2.75rem, 6vw, 5rem); }
+  .scroll-story--final .scroll-story__copy { top: calc(50% - 1rem); }
+  .scroll-story--final .scroll-story__scroll-cue { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scroll-story__cta { transition: none; }
