@@ -22,6 +22,7 @@ export default function ScrollStory() {
   const nextImageRef = useRef(null)
   const progressRef = useRef(null)
   const [activeBeat, setActiveBeat] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -43,17 +44,35 @@ export default function ScrollStory() {
     const setupMotion = () => {
       animationContext?.revert()
       if (motionQuery.matches) {
-        section.classList.add('scroll-story--reduced')
+        setReducedMotion(true)
         displayedFrameIndex = -1
         image.src = SCENE_FRAMES[0]
-        nextImage.src = SCENE_FRAMES[1]
         image.style.opacity = '1'
         nextImage.style.opacity = '0'
-        setActiveBeat(0)
+        gsap.registerPlugin(ScrollTrigger)
+        animationContext = gsap.context(() => {
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: (self) => {
+              const index = Math.min(STORY_BEATS.length - 1, Math.floor(self.progress * STORY_BEATS.length))
+              const frameIndex = Math.round(self.progress * (SCENE_FRAMES.length - 1))
+
+              if (frameIndex !== displayedFrameIndex) {
+                image.src = SCENE_FRAMES[frameIndex]
+                displayedFrameIndex = frameIndex
+              }
+
+              setActiveBeat((current) => (current === index ? current : index))
+              if (progressRef.current) progressRef.current.style.transform = `scaleY(${self.progress})`
+            },
+          })
+        }, section)
         return
       }
 
-      section.classList.remove('scroll-story--reduced')
+      setReducedMotion(false)
       gsap.registerPlugin(ScrollTrigger)
       animationContext = gsap.context(() => {
         const timeline = gsap.timeline({
@@ -98,7 +117,7 @@ export default function ScrollStory() {
   return (
     <section
       ref={sectionRef}
-      className={`scroll-story${activeBeat === STORY_BEATS.length - 1 ? ' scroll-story--final' : ''}`}
+      className={`scroll-story${reducedMotion ? ' scroll-story--reduced' : ''}${activeBeat === STORY_BEATS.length - 1 ? ' scroll-story--final' : ''}`}
       aria-label="The Grow More Parking valet experience"
     >
       <div ref={stageRef} className="scroll-story__stage">
