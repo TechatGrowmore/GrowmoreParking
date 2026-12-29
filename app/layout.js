@@ -1,4 +1,3 @@
-import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header'
@@ -7,11 +6,7 @@ import WhatsAppFloat from '@/components/WhatsAppFloat'
 import OrganizationSchema from '@/components/OrganizationSchema'
 import WebSiteSchema from '@/components/WebSiteSchema'
 
-const inter = Inter({ 
-  subsets: ['latin'],
-  display: 'swap',
-  fallback: ['system-ui', 'arial']
-})
+// Fonts loaded via Google Fonts stylesheet in <head> for resilient offline/CI builds
 
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'https://growmoreparking.com'),
@@ -77,6 +72,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         {/* Google Analytics */}
         {gaId && (
           <>
@@ -102,7 +103,7 @@ export default function RootLayout({ children }) {
           </>
         )}
       </head>
-      <body className={inter.className}>
+      <body className="font-sans antialiased bg-white text-gray-900">
         <OrganizationSchema />
         <WebSiteSchema />
         <Header />

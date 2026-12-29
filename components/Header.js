@@ -33,8 +33,8 @@ const Header = () => {
     <header 
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled 
-            ? 'bg-white shadow-lg' 
-            : 'bg-white'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100' 
+            : 'bg-white border-b border-gray-100/80'
         }`}
       >
         <nav className="container-custom">

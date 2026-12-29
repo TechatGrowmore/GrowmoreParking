@@ -20,6 +20,16 @@ module.exports = {
           800: '#166534',
           900: '#14532d',
         },
+        obsidian: {
+          950: '#0b0f0d',
+          900: '#101613',
+          800: '#18211c',
+          700: '#24302a',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
       },
     },
   },

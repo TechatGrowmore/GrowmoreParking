@@ -19,7 +19,7 @@ export default function About() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="heading-1 text-white">About Growmore Parking Solutions</h1>
             <p className="text-xl text-primary-100 leading-relaxed">
-              Leading the transformation of parking management in India with innovative 
+              Leading the transformation of parking management in India with innovative
               solutions and exceptional service since our inception.
             </p>
           </div>
@@ -34,34 +34,34 @@ export default function About() {
               <h2 className="heading-2">Our Story</h2>
               <div className="space-y-4 text-gray-700 leading-relaxed">
                 <p>
-                  Growmore Parking Solutions Pvt Limited was founded with a vision to revolutionize 
-                  the parking industry in India. We recognized the growing need for professional, 
+                  Growmore Parking Solutions Pvt Limited was founded with a vision to revolutionize
+                  the parking industry in India. We recognized the growing need for professional,
                   technology-driven parking management solutions in an increasingly urbanized landscape.
                 </p>
                 <p>
-                  Starting from humble beginnings, we have grown to become one of the most trusted 
-                  names in valet parking and parking management services. Our journey has been marked 
+                  Starting from humble beginnings, we have grown to become one of the most trusted
+                  names in valet parking and parking management services. Our journey has been marked
                   by continuous innovation, unwavering commitment to quality, and a customer-first approach.
                 </p>
                 <p>
-                  Today, we serve hundreds of clients across various sectors including corporate offices, 
-                  shopping malls, residential complexes, hospitals, and commercial establishments. Our 
-                  team of dedicated professionals works tirelessly to ensure that every parking experience 
+                  Today, we serve hundreds of clients across various sectors including corporate offices,
+                  shopping malls, residential complexes, hospitals, and commercial establishments. Our
+                  team of dedicated professionals works tirelessly to ensure that every parking experience
                   is seamless, secure, and satisfactory.
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-6">
               <div className="card bg-primary-50 text-center">
-                <div className="text-5xl font-bold text-primary-600 mb-2">10+</div>
+                <div className="text-5xl font-bold text-primary-600 mb-2">50+</div>
                 <div className="text-gray-700 font-medium">Happy Clients</div>
               </div>
               <div className="card bg-primary-50 text-center">
-                <div className="text-5xl font-bold text-primary-600 mb-2">20+</div>
+                <div className="text-5xl font-bold text-primary-600 mb-2">50+</div>
                 <div className="text-gray-700 font-medium">Parking Sites</div>
               </div>
               <div className="card bg-primary-50 text-center">
-                <div className="text-5xl font-bold text-primary-600 mb-2">1000+</div>
+                <div className="text-5xl font-bold text-primary-600 mb-2">10000+</div>
                 <div className="text-gray-700 font-medium">Vehicles Daily</div>
               </div>
               <div className="card bg-primary-50 text-center">
@@ -83,8 +83,8 @@ export default function About() {
               </div>
               <h2 className="text-3xl font-bold mb-4 text-gray-900">Our Mission</h2>
               <p className="text-gray-700 leading-relaxed text-lg">
-                To provide world-class parking management solutions that combine cutting-edge 
-                technology with exceptional service, making parking a seamless experience for 
+                To provide world-class parking management solutions that combine cutting-edge
+                technology with exceptional service, making parking a seamless experience for
                 everyone while maximizing efficiency and security for our clients.
               </p>
             </div>
@@ -94,8 +94,8 @@ export default function About() {
               </div>
               <h2 className="text-3xl font-bold mb-4 text-gray-900">Our Vision</h2>
               <p className="text-gray-700 leading-relaxed text-lg">
-                To be India's most trusted and innovative parking solutions provider, setting 
-                industry standards through technology integration, professional excellence, and 
+                To be India's most trusted and innovative parking solutions provider, setting
+                industry standards through technology integration, professional excellence, and
                 sustainable practices that contribute to smarter, more livable cities.
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function About() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h2 className="text-4xl md:text-5xl font-bold">Let's Work Together</h2>
             <p className="text-xl text-primary-100">
-              Ready to experience the Growmore difference? Contact us today to discuss 
+              Ready to experience the Growmore difference? Contact us today to discuss
               how we can help transform your parking operations.
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-4">

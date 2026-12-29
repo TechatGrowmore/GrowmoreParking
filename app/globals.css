@@ -6,6 +6,8 @@
   --primary-green: #16a34a;
   --light-green: #dcfce7;
   --dark-green: #15803d;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -15,15 +17,14 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 @layer components {
@@ -48,15 +49,19 @@ body {
   }
   
   .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight;
+    @apply font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.08];
   }
   
   .heading-2 {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight;
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-[1.12];
   }
   
   .heading-3 {
-    @apply text-2xl md:text-3xl font-bold text-gray-900 leading-tight;
+    @apply font-display text-2xl md:text-3xl font-bold tracking-tight text-gray-900 leading-tight;
+  }
+
+  .eyebrow-label {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-700;
   }
 }
 
@@ -107,4 +112,38 @@ body {
 
 .slide-in {
   animation: slideIn 0.6s ease-out;
+}
+
+@keyframes textRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-text-reveal {
+  animation: textRevealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal (components/Reveal.js) */
+.reveal {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Faint grid used behind dark bands */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
 }
