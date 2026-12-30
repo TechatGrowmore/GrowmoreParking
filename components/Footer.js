@@ -15,7 +15,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Image
-                src="/logo/logo2.webp"
+                src="/logo/logo2-480.webp"
                 alt="Growmore Parking Solutions"
                 width={60}
                 height={60}

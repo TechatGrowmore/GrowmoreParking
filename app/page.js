@@ -178,7 +178,7 @@ export default function Home() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 shadow-xl">
                 <Image
-                  src="/valet-journey/image.png"
+                  src="/valet-journey/team.webp"
                   alt="Growmore Parking Solutions uniformed valet team"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

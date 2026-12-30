@@ -58,7 +58,7 @@ export default function HeroSection() {
         className="absolute inset-0 will-change-transform"
       >
         <Image
-          src="/valet-journey/hero-entrance.jpg"
+          src="/valet-journey/hero-entrance.webp"
           alt="Sedan at a corporate office entrance with uniformed Growmore valet attendants at the valet desk"
           fill
           priority

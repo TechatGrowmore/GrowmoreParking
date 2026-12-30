@@ -377,7 +377,7 @@ export default function Services() {
             {/* Image */}
             <div className="relative h-[420px] rounded-2xl overflow-hidden shadow-2xl group">
               <Image
-                src="/boom-barrier/hero.png"
+                src="/boom-barrier/hero.webp"
                 alt="Growmore Parking automatic boom barrier at corporate entrance"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -480,7 +480,7 @@ export default function Services() {
             {/* Dashboard image — right */}
             <div className="relative h-[420px] rounded-2xl overflow-hidden shadow-2xl group lg:order-2">
               <Image
-                src="/smart-dashboard.png"
+                src="/smart-dashboard.webp"
                 alt="Growmore Parking Smart Dashboard - real-time parking management control centre"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"

@@ -7,13 +7,13 @@ const clients = [
   { name: 'Crompton', logo: '/clients/crompton_logo.webp' },
   { name: 'Bonito', logo: '/clients/Bonito_Logo.svg' },
   { name: 'JSW', logo: '/clients/JSW_Group_Logo.png' },
-  { name: 'Lotus Banquet', logo: '/clients/lotus-banquet.png' },
+  { name: 'Lotus Banquet', logo: '/clients/lotus-banquet.webp' },
   { name: 'Mercedes-Benz', logo: '/clients/Mercedes_logo.png' },
   { name: 'PMG Events', logo: '/clients/pmg_eventslogo.png' },
   { name: 'Café Quattro', logo: '/clients/1000293448.png' },
   { name: 'Benne Heritage Bangalore', logo: '/clients/1000293451.jpg' },
   { name: 'Quattro Ristorante', logo: '/clients/quattroristorante.svg' },
-  { name: 'Spice Klub', logo: '/clients/spice-klub.png' },
+  { name: 'Spice Klub', logo: '/clients/spice-klub-logo.webp' },
   { name: 'Mexicana Quattro', logo: '/clients/mexicana-quattro.svg' },
 ]
 

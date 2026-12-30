@@ -20,9 +20,9 @@ export const metadata = {
   creator: 'Growmore Parking Solutions Pvt Limited',
   publisher: 'Growmore Parking Solutions Pvt Limited',
   icons: {
-    icon: '/logo/logo2.webp',
-    shortcut: '/logo/logo2.webp',
-    apple: '/logo/logo2.webp',
+    icon: '/logo/logo2-480.webp',
+    shortcut: '/logo/logo2-480.webp',
+    apple: '/logo/logo2-480.webp',
   },
   openGraph: {
     type: 'website',

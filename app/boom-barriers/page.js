@@ -120,7 +120,7 @@ export default function BoomBarriersPage() {
       <section className="relative isolate flex min-h-[max(560px,calc(100svh-88px))] items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_30%,#0f3a22_0%,#04210f_55%,#0b0f0d_100%)]">
         <div className="absolute inset-0 -z-10">
           <SafeImage
-            src="/boom-barrier/journey/hero.jpg"
+            src="/boom-barrier/journey/hero.webp"
             alt="Corporate campus entry and exit lanes with automatic boom barriers and ANPR cameras"
             fill
             priority
