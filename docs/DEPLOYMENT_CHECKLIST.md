@@ -262,7 +262,7 @@ TTL: 3600
 ## Support Contacts
 
 - **Sales:** sales@growmoreparking.com
-- **Technical:** ravin@growmoreparking.com
+<!-- - **Technical:** ravin@growmoreparking.com -->
 - **Phone:** +91 93218 55377
 
 ---

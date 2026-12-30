@@ -14,10 +14,10 @@ const Footer = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <Image 
-                src="/logo/logo2.webp" 
-                alt="Growmore Parking Solutions" 
-                width={60} 
+              <Image
+                src="/logo/logo2.webp"
+                alt="Growmore Parking Solutions"
+                width={60}
                 height={60}
                 className="object-contain rounded-lg"
               />
@@ -27,7 +27,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-sm leading-relaxed">
-              Professional valet parking services in Mumbai, Navi Mumbai, Thane, Kalyan & Bandra. 
+              Professional valet parking services in Mumbai, Navi Mumbai, Thane, Kalyan & Bandra.
               Expert parking management solutions for corporates, malls, events, hotels & residential complexes.
             </p>
             <div className="flex gap-4">
@@ -99,15 +99,15 @@ const Footer = () => {
                     sales@growmoreparking.com
                   </a>
                   <a href="mailto:ravin@growmoreparking.com" className="hover:text-primary-400 transition text-sm">
-                    ravin@growmoreparking.com
+                    {/* ravin@growmoreparking.com */}
                   </a>
                 </div>
               </li>
               <li>
-                <a href="https://wa.me/919321855377?text=Hello%20Growmore%20Parking%2C%20I%20want%20to%20know%20more%20about%20your%20valet%20parking%20services." 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   className="flex items-center gap-3 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition mt-2 text-sm font-medium">
+                <a href="https://wa.me/919321855377?text=Hello%20Growmore%20Parking%2C%20I%20want%20to%20know%20more%20about%20your%20valet%20parking%20services."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition mt-2 text-sm font-medium">
                   <FaWhatsapp size={20} />
                   <span>Chat on WhatsApp</span>
                 </a>

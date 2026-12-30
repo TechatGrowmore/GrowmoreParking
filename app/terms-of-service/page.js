@@ -285,7 +285,7 @@ export default function TermsOfService() {
                   <div className="text-sm">
                     <a href="mailto:sales@growmoreparking.com" className="text-primary-600 hover:underline">sales@growmoreparking.com</a>
                     {' · '}
-                    <a href="mailto:ravin@growmoreparking.com" className="text-primary-600 hover:underline">ravin@growmoreparking.com</a>
+                    {/* <a href="mailto:ravin@growmoreparking.com" className="text-primary-600 hover:underline">ravin@growmoreparking.com</a> */}
                   </div>
                 </div>
                 <div className="flex items-center gap-3 text-gray-700">

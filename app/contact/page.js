@@ -309,7 +309,7 @@ export default function Contact() {
                         </a>
                         <br />
                         <a href="mailto:ravin@growmoreparking.com" className="hover:text-primary-600 transition">
-                          ravin@growmoreparking.com
+                          
                         </a>
                       </p>
                     </div>
